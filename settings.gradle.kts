@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZMCenter Hub"
+rootProject.name = "Kaëlus Core Hub"
 include(":app")

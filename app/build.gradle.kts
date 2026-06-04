@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.zmcenter.hub"
+    namespace = "com.kaelus.core"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.zmcenter.hub"
+        applicationId = "com.kaelus.core"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

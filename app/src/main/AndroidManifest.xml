@@ -21,12 +21,12 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ZMCenter">
+        android:theme="@style/Theme.Kaëlus Core">
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
             android:exported="true"
-            android:theme="@style/Theme.ZMCenter">
+            android:theme="@style/Theme.Kaëlus Core">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

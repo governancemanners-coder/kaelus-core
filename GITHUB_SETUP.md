@@ -1,13 +1,13 @@
-# ZMCenter Hub - GitHub Setup Guide
+# Kaëlus Core Hub - GitHub Setup Guide
 
 ## Your Project is Ready
 
-The ZMCenter Hub Android project is fully prepared at:
-**`/root/.openclaw/workspace/zmcenter-hub`**
+The Kaëlus Core Hub Android project is fully prepared at:
+**`/root/.openclaw/workspace/kaeluscore-hub`**
 
 ## What's Included
 
-✅ Rebranded from AI Hub (com.zmcenter.hub)  
+✅ Rebranded from AI Hub (com.kaeluscore.hub)  
 ✅ Custom service list with your agents  
 ✅ GitHub Actions CI/CD for automatic APK builds  
 ✅ OpenClaw/Conductor local endpoints configured  
@@ -18,8 +18,8 @@ The ZMCenter Hub Android project is fully prepared at:
 ### Option 1: Create Repo on GitHub.com
 
 1. Go to https://github.com/new
-2. Name: `zmcenter-hub`
-3. Description: `ZMCenter Hub - AI Agent Command Center for Android`
+2. Name: `kaeluscore-hub`
+3. Description: `Kaëlus Core Hub - AI Agent Command Center for Android`
 4. Make it Public or Private (your choice)
 5. **Do NOT initialize with README** (we already have one)
 6. Click **Create repository**
@@ -29,10 +29,10 @@ The ZMCenter Hub Android project is fully prepared at:
 After creating the empty repo, run these commands from this host:
 
 ```bash
-cd /root/.openclaw/workspace/zmcenter-hub
+cd /root/.openclaw/workspace/kaeluscore-hub
 
 # Add your GitHub repo as remote
-git remote add origin https://github.com/YOUR_USERNAME/zmcenter-hub.git
+git remote add origin https://github.com/YOUR_USERNAME/kaeluscore-hub.git
 
 # Push everything
 git push -u origin master
@@ -43,8 +43,8 @@ You'll be prompted for your GitHub username and password/token.
 ### Option 3: If You Have a GitHub Token
 
 ```bash
-cd /root/.openclaw/workspace/zmcenter-hub
-git remote add origin https://YOUR_TOKEN@github.com/YOUR_USERNAME/zmcenter-hub.git
+cd /root/.openclaw/workspace/kaeluscore-hub
+git remote add origin https://YOUR_TOKEN@github.com/YOUR_USERNAME/kaeluscore-hub.git
 git push -u origin master
 ```
 
@@ -60,15 +60,15 @@ git push -u origin master
 1. Go to your GitHub repo → **Actions** tab
 2. Click on the latest workflow run
 3. Scroll down to **Artifacts**
-4. Download `zmcenter-debug-apk`
+4. Download `kaeluscore-debug-apk`
 5. Install on your Android device
 
 ## Alternative: Build Locally
 
 If you have Android Studio:
 ```bash
-git clone https://github.com/YOUR_USERNAME/zmcenter-hub.git
-cd zmcenter-hub
+git clone https://github.com/YOUR_USERNAME/kaeluscore-hub.git
+cd kaeluscore-hub
 ./gradlew assembleDebug
 # APK will be at: app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -87,9 +87,9 @@ The token you provided earlier (`Maton ali v2.69dGoSlfdcprzb88...`) doesn't appe
 ## Files You Should Review
 
 - `app/src/main/assets/ai_services_list.json` - Your custom agent list
-- `app/src/main/java/com/zmcenter/hub/utils/Constants.kt` - Config endpoints
+- `app/src/main/java/com/kaeluscore/hub/utils/Constants.kt` - Config endpoints
 - `INFRASTRUCTURE_PLAN.md` - Full VM deployment guide
-- `ZMCENTER_PLAN.md` - Technical architecture notes
+- `KAELUS_CORE_PLAN.md` - Technical architecture notes
 
 ---
 

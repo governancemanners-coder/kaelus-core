@@ -1,9 +1,9 @@
-# ZMCenter Hub — VM Infrastructure Deployment Plan
+# Kaëlus Core Hub — VM Infrastructure Deployment Plan
 
 > **Target VM**: GCP `us-central1-a` — `openclaw` instance  
 > **User**: `sean_ak_manners`  
 > **IP**: `35.235.241.18`  
-> **Purpose**: Duplicate the current OpenClaw pipeline so ZMCenter Hub can reach it, and host the remote config endpoint for the Android app.
+> **Purpose**: Duplicate the current OpenClaw pipeline so Kaëlus Core Hub can reach it, and host the remote config endpoint for the Android app.
 
 ---
 
@@ -14,7 +14,7 @@
 3. [Pipeline Duplication](#3-pipeline-duplication)
 4. [Config Files Needed](#4-config-files-needed)
 5. [Step-by-Step Setup Instructions](#5-step-by-step-setup-instructions)
-6. [ZMCenter Config Endpoint](#6-zmcenter-config-endpoint)
+6. [Kaëlus Core Config Endpoint](#6-kaeluscore-config-endpoint)
 7. [Verification Checklist](#7-verification-checklist)
 
 ---
@@ -108,9 +108,9 @@ The current setup on the host is a **Kimi Claw** instance that:
 
 The VM will run a **second OpenClaw instance** that can:
 
-1. **Host a local Gateway** for ZMCenter Hub to connect to
+1. **Host a local Gateway** for Kaëlus Core Hub to connect to
 2. **Run the same extensions** so agents have identical capabilities
-3. **Host the config endpoint** (`zmcenter.github.io` equivalent) for the Android app
+3. **Host the config endpoint** (`kaeluscore.github.io` equivalent) for the Android app
 4. **Optionally** bridge to Kimi IM as well (if desired for redundancy)
 
 ### 3.3 Architecture
@@ -123,7 +123,7 @@ The VM will run a **second OpenClaw instance** that can:
                                               │
                                               │ (optional sync)
 ┌─────────────────┐     HTTP/WS        ┌──────────────────┐
-│  ZMCenter Hub   │◄──────────────────►│  VM OpenClaw     │  (secondary)
+│  Kaëlus Core Hub   │◄──────────────────►│  VM OpenClaw     │  (secondary)
 │  (Android app)  │   localhost:3000   │  (this plan)     │
 └─────────────────┘                    └──────────────────┘
                                               │
@@ -277,7 +277,7 @@ Current host has empty cron (`jobs.json: []`). No cron jobs to migrate unless us
 
 The app currently points to:
 ```kotlin
-const val CLOUD_BASE_URL = "https://zmcenter.github.io/hub-config-data/"
+const val CLOUD_BASE_URL = "https://kaeluscore.github.io/hub-config-data/"
 ```
 
 For VM-local testing, this can stay as-is (GitHub Pages). For a self-hosted config, change to:
@@ -401,10 +401,10 @@ scp ~/.openclaw/workspace/SOUL.md \
   sean_ak_manners@35.235.241.18:~/.openclaw/workspace/
 ```
 
-**4.2. Copy ZMCenter Hub project**
+**4.2. Copy Kaëlus Core Hub project**
 ```bash
 # From host
-scp -r ~/.openclaw/workspace/zmcenter-hub \
+scp -r ~/.openclaw/workspace/kaeluscore-hub \
   sean_ak_manners@35.235.241.18:~/.openclaw/workspace/
 ```
 
@@ -452,21 +452,21 @@ openclaw gateway logs
 
 **7.1. Option A: GitHub Pages (recommended)**
 
-Create a repo `zmcenter/hub-config-data` on GitHub and enable Pages:
+Create a repo `kaeluscore/hub-config-data` on GitHub and enable Pages:
 
 ```bash
 # On VM (or locally)
 mkdir hub-config-data
 cd hub-config-data
 git init
-git remote add origin https://github.com/zmcenter/hub-config-data.git
+git remote add origin https://github.com/kaeluscore/hub-config-data.git
 
 # Copy the config files
-cp ~/.openclaw/workspace/zmcenter-hub/app/src/main/assets/ai_services_list.json .
-cp ~/.openclaw/workspace/zmcenter-hub/app/src/main/assets/domain_filtering_rules.json . 2>/dev/null || echo '{"version":"1.0.0","service_domains":{},"always_blocked_domains":[],"common_auth_domains":[],"tracking_params":[]}' > domain_filtering_rules.json
+cp ~/.openclaw/workspace/kaeluscore-hub/app/src/main/assets/ai_services_list.json .
+cp ~/.openclaw/workspace/kaeluscore-hub/app/src/main/assets/domain_filtering_rules.json . 2>/dev/null || echo '{"version":"1.0.0","service_domains":{},"always_blocked_domains":[],"common_auth_domains":[],"tracking_params":[]}' > domain_filtering_rules.json
 
 git add .
-git commit -m "Initial ZMCenter config"
+git commit -m "Initial Kaëlus Core config"
 git push -u origin main
 ```
 
@@ -478,7 +478,7 @@ If using a custom domain or VM IP:
 ```bash
 # On VM — simple Python HTTP server for testing
 mkdir -p ~/hub-config-data
-cp ~/.openclaw/workspace/zmcenter-hub/app/src/main/assets/ai_services_list.json ~/hub-config-data/
+cp ~/.openclaw/workspace/kaeluscore-hub/app/src/main/assets/ai_services_list.json ~/hub-config-data/
 cd ~/hub-config-data
 python3 -m http.server 8080 &
 ```
@@ -488,15 +488,15 @@ Update `Constants.kt`:
 const val CLOUD_BASE_URL = "http://35.235.241.18:8080/"
 ```
 
-### Phase 8: Configure ZMCenter App for VM
+### Phase 8: Configure Kaëlus Core App for VM
 
 **8.1. Update service list to point to VM**
 
-Edit `~/.openclaw/workspace/zmcenter-hub/app/src/main/assets/ai_services_list.json`:
+Edit `~/.openclaw/workspace/kaeluscore-hub/app/src/main/assets/ai_services_list.json`:
 
 ```json
 {
-  "version": "1.0.0-zmcenter",
+  "version": "1.0.0-kaeluscore",
   "ai_services": [
     ["Kimi", "https://kimi.moonshot.cn/", "Agent", "Moonshot AI assistant", "FF6B6B"],
     ["ChatGPT", "https://chatgpt.com/", "Agent", "OpenAI conversational AI", "10A37F"],
@@ -519,19 +519,19 @@ Edit `~/.openclaw/workspace/zmcenter-hub/app/src/main/assets/ai_services_list.js
 
 **8.2. Rebuild APK**
 ```bash
-cd ~/.openclaw/workspace/zmcenter-hub
+cd ~/.openclaw/workspace/kaeluscore-hub
 ./gradlew assembleDebug
 # APK will be at: app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ---
 
-## 6. ZMCenter Config Endpoint
+## 6. Kaëlus Core Config Endpoint
 
 ### File Structure (GitHub Pages)
 
 ```
-zmcenter.github.io/hub-config-data/
+kaeluscore.github.io/hub-config-data/
 ├── ai_services_list.json
 └── domain_filtering_rules.json
 ```
@@ -586,7 +586,7 @@ After deployment, verify each item:
 | 5 | Gateway reachable from host | `curl http://35.235.241.18:3000/health` (or whatever health endpoint) |
 | 6 | Extensions loaded | Check `openclaw gateway logs` for extension init messages |
 | 7 | Skills available | `ls ~/.openclaw/skills/` and `/usr/lib/node_modules/openclaw/skills/` |
-| 8 | Config endpoint reachable | `curl https://zmcenter.github.io/hub-config-data/ai_services_list.json` |
+| 8 | Config endpoint reachable | `curl https://kaeluscore.github.io/hub-config-data/ai_services_list.json` |
 | 9 | APK builds | `./gradlew assembleDebug` succeeds |
 | 10 | App loads services | Install APK, open app, services appear in drawer |
 | 11 | Local agent tab works | Tap "OpenClaw VM", WebView loads `http://35.235.241.18:3000` |
@@ -604,7 +604,7 @@ set -e
 USER="sean_ak_manners"
 VM_IP="35.235.241.18"
 
-echo "=== ZMCenter Hub VM Deployment ==="
+echo "=== Kaëlus Core Hub VM Deployment ==="
 
 # 1. Install Node.js
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
@@ -691,4 +691,4 @@ sudo chown sean_ak_manners:sean_ak_manners ~/.ssh ~/.ssh/authorized_keys
 
 *Plan version: 1.0*  
 *Created: 2026-06-04*  
-*For: ZMCenter Hub infrastructure deployment*
+*For: Kaëlus Core Hub infrastructure deployment*

@@ -1,9 +1,9 @@
 <resources>
     <!-- App Info -->
-    <string name="app_name" translatable="false">ZMCenter</string>
-    <string name="app_author" translatable="false">ZMCenter Team</string>
+    <string name="app_name" translatable="false">Kaëlus Core</string>
+    <string name="app_author" translatable="false">Kaëlus Core Team</string>
     <string name="matrix" translatable="false">Matrix</string>
-    <string name="app_logo_description">ZMCenter Logo</string>
+    <string name="app_logo_description">Kaëlus Core Logo</string>
     <string name="app_tagline">Your AI Agent Command Center</string>
 
     <!-- Actions -->
@@ -83,7 +83,7 @@
     <string name="label_changed">Changed</string>
     <string name="label_changes_summary">%1$d changes across 5 categories</string>
     <string name="label_chatbot_interface">This is a chatbot with a direct chat interface</string>
-    <string name="label_chatbot_support_note">Currently, ZMCenter only supports chatbot-style AIs.</string>
+    <string name="label_chatbot_support_note">Currently, Kaëlus Core only supports chatbot-style AIs.</string>
     <string name="label_collapse">Collapse</string>
     <string name="label_common_auth_domains">Common Auth Domains</string>
     <string name="label_confirm">Confirm</string>
@@ -160,7 +160,7 @@
     <string name="msg_camera_and_microphone_enabled">Camera and microphone enabled</string>
     <string name="msg_camera_enabled">Camera enabled</string>
     <string name="msg_changes_saved">Changes saved</string>
-    <string name="msg_chatbot_only_support">Right now, ZMCenter only supports chatbot-style AIs. If your suggestion has a chat feature, just tick the checkbox above and you\'re good to go!</string>
+    <string name="msg_chatbot_only_support">Right now, Kaëlus Core only supports chatbot-style AIs. If your suggestion has a chat feature, just tick the checkbox above and you\'re good to go!</string>
     <string name="msg_clear_all_cache_confirmation">Removes temporary web files.\nMay log you out of sites.</string>
     <string name="msg_clear_all_data_confirmation">Deletes cache, cookies, history, logins…\nThis cannot be undone.</string>
     <string name="msg_clear_site_data_warning">This will clear cookies, local storage, and session data only for %1$s.\nYou may be logged out of this site.\n\nOther services will not be affected.</string>
@@ -191,7 +191,7 @@
     <string name="msg_share_app">Check out %1$s — open-source collection of your favorite AI assistants!\n\nDownload app: %2$s</string>
     <string name="msg_short_desc">Why do you want this AI? Any special features?</string>
     <string name="msg_site_data_cleared">Site data cleared for %1$s</string>
-    <string name="msg_tell_which_ai">Tell us which AI you\'d love to see in ZMCenter.</string>
+    <string name="msg_tell_which_ai">Tell us which AI you\'d love to see in Kaëlus Core.</string>
     <string name="msg_theme_switch_disabled">Theme switching is temporarily disabled (not working correctly)</string>
     <string name="msg_unsaved_changes">You have unsaved changes. Do you want to save them before leaving?</string>
     <string name="msg_unsupported_scheme">Unsupported download scheme: %1$s</string>

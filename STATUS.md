@@ -1,23 +1,23 @@
-# ZMCenter Hub - Status Report
+# Kaëlus Core Hub - Status Report
 
 ## ✅ Completed
 
 ### 1. Cloned & Rebranded AI Hub
-- **Location**: `/root/.openclaw/workspace/zmcenter-hub`
-- **Package**: `com.foss.aihub` → `com.zmcenter.hub`
-- **App Name**: AI Hub → ZMCenter
+- **Location**: `/root/.openclaw/workspace/kaeluscore-hub`
+- **Package**: `com.foss.aihub` → `com.kaeluscore.hub`
+- **App Name**: AI Hub → Kaëlus Core
 - **Version**: 0.1.0 (reset from 2.3.1)
 - **Git**: Fresh repo initialized
 
 ### 2. Customizations Made
-- **Constants**: Updated to point to `zmcenter.github.io` infrastructure
+- **Constants**: Updated to point to `kaeluscore.github.io` infrastructure
 - **Service List**: Created custom `ai_services_list.json` with:
   - Cloud agents: Kimi, ChatGPT, Claude, Gemini, Grok, Deepseek, Perplexity
   - Local endpoints: OpenClaw (localhost:3000), Conductor (localhost:3001)
   - Privacy-focused: Duck AI, Venice
   - Coding: Blackbox, Copilot
 - **Branding**: Updated all user-facing strings, fastlane metadata, privacy policy
-- **Theme**: `Theme.AIHub` → `Theme.ZMCenter`
+- **Theme**: `Theme.AIHub` → `Theme.Kaëlus Core`
 
 ### 3. Architecture Understanding
 The app is a **WebView wrapper** that:
@@ -58,15 +58,15 @@ The app is a **WebView wrapper** that:
 3. **Provide Hivemind Vercel URL** so I can check deployment status
 
 ### Then I'll Do
-1. SSH into VM and clone ZMCenter
+1. SSH into VM and clone Kaëlus Core
 2. Set up OpenClaw gateway + conductor
 3. Duplicate pipeline from your current setup
 4. Configure custom domain for service list
 5. Build test APK
 
 ## 📁 Files Created
-- `/root/.openclaw/workspace/zmcenter-hub/` - Full Android project
-- `ZMCENTER_PLAN.md` - Technical architecture notes
+- `/root/.openclaw/workspace/kaeluscore-hub/` - Full Android project
+- `KAELUS_CORE_PLAN.md` - Technical architecture notes
 - Custom service config with your agent endpoints
 
 ## 🔑 Token Note
@@ -74,4 +74,4 @@ That long token you pasted (`Maton ali v2.69dGoSlfdcprzb88ACjc-6OA6Ap3TAuZGAFNXE
 
 ---
 
-**Bottom line**: ZMCenter Hub is ready to build. Just need SSH access to your VM to deploy the full stack. The app structure is solid - it's a WebView wrapper that'll load all your agents in one place. Once we get the VM connected, we can make it talk to your local OpenClaw instance too.
+**Bottom line**: Kaëlus Core Hub is ready to build. Just need SSH access to your VM to deploy the full stack. The app structure is solid - it's a WebView wrapper that'll load all your agents in one place. Once we get the VM connected, we can make it talk to your local OpenClaw instance too.

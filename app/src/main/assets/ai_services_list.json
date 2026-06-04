@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-zmcenter",
+  "version": "1.0.0-kaeluscore",
   "ai_services": [
     ["Kimi", "https://kimi.moonshot.cn/", "Agent", "Moonshot AI assistant", "FF6B6B"],
     ["ChatGPT", "https://chatgpt.com/", "Agent", "OpenAI conversational AI", "10A37F"],

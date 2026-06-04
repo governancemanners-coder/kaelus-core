@@ -1,4 +1,4 @@
-name: Build ZMCenter Hub APK
+name: Build Kaëlus Core Hub APK
 
 on:
   push:
@@ -41,7 +41,7 @@ jobs:
     - name: Upload Debug APK
       uses: actions/upload-artifact@v4
       with:
-        name: zmcenter-debug-apk
+        name: kaeluscore-debug-apk
         path: app/build/outputs/apk/debug/*.apk
     
     - name: Build Release APK
@@ -52,5 +52,5 @@ jobs:
       uses: actions/upload-artifact@v4
       if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
       with:
-        name: zmcenter-release-apk
+        name: kaeluscore-release-apk
         path: app/build/outputs/apk/release/*.apk

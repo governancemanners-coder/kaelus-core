@@ -1,4 +1,4 @@
-# ZMCenter Hub - Build Status
+# Kaëlus Core Hub - Build Status
 
 ## Environment Check
 
@@ -28,15 +28,15 @@ The Android project is **fully prepared** but needs to be built on a machine wit
 # On VM after OpenClaw setup
 sudo apt-get install android-sdk
 # OR download command-line tools
-cd ~/.openclaw/workspace/zmcenter-hub
+cd ~/.openclaw/workspace/kaeluscore-hub
 ./gradlew assembleDebug
 ```
 
 ### Option 2: Build on Your Local Machine
 ```bash
 # Clone the repo
-git clone <zmcenter-hub-repo>
-cd zmcenter-hub
+git clone <kaeluscore-hub-repo>
+cd kaeluscore-hub
 ./gradlew assembleDebug
 # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
