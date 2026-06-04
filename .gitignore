@@ -1,12 +1,38 @@
+# ZMCenter Hub
+# AI Agent Command Center
+# Forked from AI Hub by SilentCoderHere
+
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Android Studio
 *.iml
-.gradle
-/local.properties
-.DS_Store
-/build
-/captures
+.idea/
+
+# Keystore files
+*.jks
+*.keystore
+
+# External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild
 .cxx
-local.properties
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# OS-specific files
+.DS_Store
+
+# Log files
+*.log
+
+# Android Profiling
+*.hprof
+
+# Release builds
 release/
-.idea/
 .kotlin/
