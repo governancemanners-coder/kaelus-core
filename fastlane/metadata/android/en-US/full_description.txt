@@ -1,0 +1,13 @@
+ZMCenter Hub is your centralized command center for managing multiple AI agents and assistants. 
+
+Bring together cloud AI services, local agents, and custom endpoints in one privacy-first, open-source interface.
+
+Features:
+- Modern Material You design with dynamic colors
+- Fully customizable service list
+- Smooth tabbed browsing with persistent sessions
+- Privacy-first with tracker blocking
+- OpenClaw integration for local agent management
+- Lightweight and optimized performance
+
+ZMCenter is forked from AI Hub by SilentCoderHere and customized for multi-agent orchestration.

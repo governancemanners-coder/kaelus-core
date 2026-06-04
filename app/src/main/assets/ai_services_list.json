@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0-zmcenter",
+  "ai_services": [
+    ["Kimi", "https://kimi.moonshot.cn/", "Agent", "Moonshot AI assistant", "FF6B6B"],
+    ["ChatGPT", "https://chatgpt.com/", "Agent", "OpenAI conversational AI", "10A37F"],
+    ["Claude", "https://claude.ai/chat", "Agent", "Anthropic AI assistant", "673AB7"],
+    ["Gemini", "https://gemini.google.com/", "Agent", "Google AI assistant", "4285F4"],
+    ["Grok", "https://grok.com/", "Agent", "xAI assistant", "E91E63"],
+    ["Deepseek", "https://chat.deepseek.com/", "Agent", "DeepSeek AI", "00ACC1"],
+    ["Perplexity", "https://www.perplexity.ai/", "Research", "AI search engine", "00AB97"],
+    ["OpenClaw", "http://localhost:3000", "Local", "Your local agent hub", "FF5722"],
+    ["Conductor", "http://localhost:3001", "Local", "Agent orchestrator", "9C27B0"],
+    ["Duck AI", "https://duck.ai/", "Privacy", "Privacy-focused AI", "8B7355"],
+    ["Venice", "https://venice.ai/chat", "Privacy", "Private AI chat", "9C27B0"],
+    ["Mistral", "https://chat.mistral.ai/", "Agent", "Mistral AI", "3F51B5"],
+    ["Qwen", "https://chat.qwen.ai/", "Agent", "Alibaba Qwen", "6D00"],
+    ["Copilot", "https://copilot.microsoft.com/", "Agent", "Microsoft Copilot", "0078D4"],
+    ["Blackbox", "https://app.blackbox.ai/", "Coding", "AI code assistant", "5722"]
+  ]
+}
